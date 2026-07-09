@@ -11,7 +11,33 @@ He dejado esta instancia para que se presente como `V10 Assistant`, no como Libr
 - `client/src/style.css`: ajustes visuales de marca para la interfaz y Markdown.
 - `client/public/assets/logo-v10.png`: logo corporativo de V10 usado como fuente para los iconos.
 - `client/public/assets/logo.svg`: wrapper del logo que usa LibreChat en login y endpoints/agentes.
+- `client/public/assets/fondo-v10.svg`: patron de fondo geometrico del login (referencia Merza).
 - `client/public/assets/favicon-16x16.png`, `favicon-32x32.png`, `apple-touch-icon-180x180.png`, `icon-192x192.png` y `maskable-icon.png`: iconos de navegador/PWA generados desde el logo V10.
+- `.cursor/rules/v10-brand.mdc` y `merza-style-reference.mdc`: reglas Cursor para marca y estilos Merza.
+
+## Assets oficiales (grupov10.com)
+
+Origen de los iconos y logo en la web publica de Grupo V10 (enero 2024):
+
+- Logo PNG: `https://grupov10.com/wp-content/uploads/2024/01/logotipo-v10-principal.png`
+- Logo SVG: `https://grupov10.com/wp-content/uploads/2024/01/logotipo-v10.svg`
+- Favicons: `cropped-logotipo-v10-principal-{32x32,180x180,192x192,270x270}.png`
+
+## Login estilo Merza
+
+El login (`client/src/components/Auth/AuthLayout.tsx`) replica la identidad visual del frontend Merza (`wms-www`):
+
+- Barra superior blanca con logo V10 y borde azul.
+- Fondo gris `#D9D9D9` con patron geometrico teal.
+- Tarjeta compacta con cabecera azul "LOGIN" y cuerpo gris calido.
+- Inputs con focus teal y boton gris oscuro.
+
+Clases CSS en `client/src/style.css` con prefijo `.v10-auth-*`.
+
+## FAQ y ayuda
+
+- `HELP_AND_FAQ_URL=https://grupov10.com/` en `.env` y `v10.env.example`
+- El menu Ayuda → FAQ del chat abre la web de Grupo V10.
 
 ## Paleta
 

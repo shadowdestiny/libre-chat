@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none" aria-hidden="true">
+  <rect width="1920" height="1080" fill="#D9D9D9"/>
+  <g stroke="#6BDAD5" stroke-width="1.2" opacity="0.55">
+    <line x1="1200" y1="80" x2="1450" y2="320"/>
+    <line x1="1450" y1="320" x2="1680" y2="180"/>
+    <line x1="1680" y1="180" x2="1820" y2="420"/>
+    <line x1="1820" y1="420" x2="1600" y2="580"/>
+    <line x1="1600" y1="580" x2="1750" y2="820"/>
+    <line x1="1750" y1="820" x2="1480" y2="950"/>
+    <line x1="1480" y1="950" x2="1320" y2="700"/>
+    <line x1="1320" y1="700" x2="1200" y2="80"/>
+    <line x1="1450" y1="320" x2="1600" y2="580"/>
+    <line x1="1680" y1="180" x2="1320" y2="700"/>
+    <line x1="80" y1="780" x2="280" y2="620"/>
+    <line x1="280" y1="620" x2="420" y2="880"/>
+    <line x1="420" y1="880" x2="80" y2="780"/>
+  </g>
+  <g fill="#ffffff" opacity="0.9">
+    <circle cx="1200" cy="80" r="4"/>
+    <circle cx="1450" cy="320" r="4"/>
+    <circle cx="1680" cy="180" r="4"/>
+    <circle cx="1820" cy="420" r="4"/>
+    <circle cx="1600" cy="580" r="4"/>
+    <circle cx="1750" cy="820" r="4"/>
+    <circle cx="1480" cy="950" r="4"/>
+    <circle cx="1320" cy="700" r="4"/>
+    <circle cx="80" cy="780" r="3"/>
+    <circle cx="280" cy="620" r="3"/>
+    <circle cx="420" cy="880" r="3"/>
+    <circle cx="900" cy="200" r="2.5"/>
+    <circle cx="1050" cy="450" r="2.5"/>
+    <circle cx="700" cy="350" r="2.5"/>
+    <circle cx="550" cy="500" r="2"/>
+    <circle cx="1100" cy="600" r="2"/>
+  </g>
+</svg>
