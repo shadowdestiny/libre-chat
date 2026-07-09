@@ -90,7 +90,21 @@ docker compose up -d --build
 El contenedor **compila el frontend al construir la imagen**; no hay recarga en caliente. Tras modificar `client/`, reconstruir:
 
 ```powershell
-docker compose up -d --build
+docker compose up -d --build api
+```
+
+**Importante:** `docker compose down` seguido de `docker compose up -d` **no** reconstruye la imagen; solo reinicia el contenedor con el build anterior. Si los estilos no cambian tras `--build`, fuerza un build limpio:
+
+```powershell
+docker compose build --no-cache api
+docker compose up -d api
+```
+
+Comprobar que el contenedor tiene el CSS nuevo (el tamaño de `style.css` debe coincidir con el local):
+
+```powershell
+docker exec v10-assistant wc -c /app/client/src/style.css
+(Get-Item client/src/style.css).Length
 ```
 
 Comandos útiles:
@@ -137,6 +151,32 @@ npm run frontend:dev
 
 Abrir **http://localhost:3090** (no 3080). Vite hace proxy de `/api` y `/oauth` hacia el backend en el puerto 3080.
 
+### 3080 vs 3090: ¿por qué no se ven los cambios de estilo?
+
+Es habitual abrir `http://localhost:3080/c/new` y ver la app **sin** los estilos V10/Merza recién editados en `client/src/style.css`. No es un bug: **3080 y 3090 sirven el frontend de formas distintas**.
+
+| Puerto | Qué sirve el frontend | Origen del CSS/JS |
+| --- | --- | --- |
+| **3080** | Frontend **compilado** embebido en el backend | `client/dist/` (generado con `npm run frontend`) |
+| **3090** | Frontend **en vivo** con recarga al guardar | `client/src/` (Vite, `npm run frontend:dev`) |
+
+Con Docker Compose, la imagen `v10/librechat-branded` ejecuta `npm run frontend` **durante el build** y guarda el resultado en `client/dist` **dentro del contenedor**. El override V10 solo monta `librechat.yaml`; **no** monta el código fuente del cliente. Por eso los cambios en `client/` no llegan a 3080 hasta reconstruir la imagen.
+
+```
+client/src/style.css  ──►  Vite :3090  ──►  estilos al guardar ✅
+                    └──►  npm run frontend  ──►  client/dist  ──►  backend :3080  ──►  snapshot del último build
+```
+
+**Para trabajar en estilos o UI:** usa `http://localhost:3090` con `npm run frontend:dev` y Docker levantado para la API.
+
+**Para ver los cambios también en 3080** (como en producción):
+
+```powershell
+docker compose up -d --build api
+```
+
+Si tras reconstruir sigue igual, prueba recarga forzada (`Ctrl+Shift+R`) o ventana privada: el service worker (PWA) puede cachear assets antiguos.
+
 ### Cuándo volver a ejecutar `npm install`
 
 - Primera vez en local, o tras borrar `node_modules`
@@ -177,12 +217,14 @@ npm run frontend:dev   # puerto 3090
 
 ## Puertos
 
-| Puerto | Servicio |
-| --- | --- |
-| **3080** | Backend API + app servida por Docker (producción / compose) |
-| **3090** | Frontend en desarrollo (Vite, solo con `npm run frontend:dev`) |
-| **3000** | Panel de administración |
-| **27017** | MongoDB (interno al compose, no expuesto por defecto) |
+| Puerto | Servicio | Cuándo usarlo |
+| --- | --- | --- |
+| **3080** | Backend API + frontend compilado (`client/dist`) | Uso habitual con Docker; refleja el último `docker compose up --build` |
+| **3090** | Frontend en desarrollo (Vite + HMR) | Editar estilos, componentes o assets con recarga al guardar |
+| **3000** | Panel de administración | Gestión de usuarios y permisos |
+| **27017** | MongoDB (interno al compose) | No expuesto por defecto |
+
+Ver también [3080 vs 3090: ¿por qué no se ven los cambios de estilo?](#3080-vs-3090-por-qué-no-se-ven-los-cambios-de-estilo) arriba.
 
 ---
 

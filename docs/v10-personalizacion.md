@@ -112,6 +112,8 @@ docker compose up -d --build
 
 5. Abrir `http://localhost:3080`.
 
+Para **editar estilos** (`client/src/style.css`, componentes de login/chat, assets en `client/public/`), usar el servidor de desarrollo en **http://localhost:3090** con `npm run frontend:dev`. El puerto 3080 sirve el frontend compilado dentro de Docker y no refleja cambios hasta `docker compose up -d --build`. Detalle en el [README](../README.md#3080-vs-3090-por-qué-no-se-ven-los-cambios-de-estilo).
+
 Los datos quedan persistidos en:
 
 - `data-node/` para MongoDB.
