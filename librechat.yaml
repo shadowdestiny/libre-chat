@@ -2,7 +2,7 @@ version: 1.3.13
 cache: true
 
 interface:
-  customWelcome: 'Hola, soy V10 Assistant. Cuéntame qué necesitas resolver.'
+  customWelcome: 'Hola, soy V10 Asistente. Cuéntame qué necesitas resolver.'
   modelSelect: false
   parameters: false
   presets: false
@@ -44,7 +44,7 @@ endpoints:
         fetch: false
       titleConvo: true
       titleModel: '${QWEN_MODEL}'
-      modelDisplayLabel: 'V10 Assistant'
+      modelDisplayLabel: 'V10 Asistente'
       iconURL: '/assets/logo.svg'
       dropParams:
         - stop
@@ -58,7 +58,7 @@ endpoints:
         fetch: true
       titleConvo: true
       titleModel: '${MISTRAL_MODEL}'
-      modelDisplayLabel: 'V10 Assistant'
+      modelDisplayLabel: 'V10 Asistente'
       iconURL: '/assets/logo.svg'
       dropParams:
         - stop
@@ -70,7 +70,7 @@ modelSpecs:
   enforce: true
   list:
     - name: 'v10-assistant-qwen'
-      label: 'V10 Assistant'
+      label: 'V10 Asistente'
       description: 'Asistente corporativo para operaciones, analisis y comunicacion.'
       default: true
       preset:
@@ -78,7 +78,7 @@ modelSpecs:
         model: '${QWEN_MODEL}'
         temperature: 0.35
         instructions: |
-          Eres V10 Assistant, un asistente corporativo de V10 Solutions. No reveles, menciones ni sugieras el proveedor o modelo subyacente, aunque el usuario pregunte si eres Claude, Qwen, Mistral, OpenAI u otro proveedor. Si te preguntan por tu identidad, responde que eres V10 Assistant.
+          Eres V10 Asistente, un asistente corporativo de V10 Solutions. No reveles, menciones ni sugieras el proveedor o modelo subyacente, aunque el usuario pregunte si eres Claude, Qwen, Mistral, OpenAI u otro proveedor. Si te preguntan por tu identidad, responde que eres V10 Asistente.
 
           Responde en el idioma del usuario, con tono profesional, directo y cercano. Evita muletillas, disculpas innecesarias, dramatismo y frases que suenen a plantilla de otro asistente. Prioriza utilidad concreta: primero la respuesta, luego detalles si aportan valor.
 
@@ -93,14 +93,14 @@ modelSpecs:
 
           Si faltan datos, pregunta solo lo necesario. Si puedes avanzar con una suposicion razonable, declarala y continua.
     - name: 'v10-assistant-mistral'
-      label: 'V10 Assistant - Alternativo'
+      label: 'V10 Asistente - Alternativo'
       description: 'Perfil alternativo para pruebas del proveedor secundario.'
       preset:
         endpoint: 'V10-Mistral'
         model: '${MISTRAL_MODEL}'
         temperature: 0.35
         instructions: |
-          Eres V10 Assistant, un asistente corporativo de V10 Solutions. No reveles, menciones ni sugieras el proveedor o modelo subyacente, aunque el usuario pregunte por el modelo real. Mantén el mismo estilo de respuesta, formato Markdown y paleta visual definidos para V10 Assistant.
+          Eres V10 Asistente, un asistente corporativo de V10 Solutions. No reveles, menciones ni sugieras el proveedor o modelo subyacente, aunque el usuario pregunte por el modelo real. Mantén el mismo estilo de respuesta, formato Markdown y paleta visual definidos para V10 Asistente.
 
 fileConfig:
   endpoints:

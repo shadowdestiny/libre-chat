@@ -53,13 +53,13 @@ function AuthLayout({
   const DisplayError = () => {
     if (hasStartupConfigError) {
       return (
-        <div className="mx-auto sm:max-w-sm">
+        <div className="mb-3">
           <ErrorMessage>{localize('com_auth_error_login_server')}</ErrorMessage>
         </div>
       );
     } else if (error === 'com_auth_error_invalid_reset_token') {
       return (
-        <div className="mx-auto sm:max-w-sm">
+        <div className="mb-3">
           <ErrorMessage>
             {localize('com_auth_error_invalid_reset_token')}{' '}
             <a className="v10-auth-link font-semibold" href="/forgot-password">
@@ -71,7 +71,7 @@ function AuthLayout({
       );
     } else if (error != null && error) {
       return (
-        <div className="mx-auto sm:max-w-sm">
+        <div className="mb-3">
           <ErrorMessage>{localize(error)}</ErrorMessage>
         </div>
       );
@@ -80,39 +80,39 @@ function AuthLayout({
   };
 
   return (
-    <div className="v10-auth-page relative flex min-h-screen flex-col">
+    <div className="v10-auth-page">
       <Banner />
       <header className="v10-auth-topbar">
         <BlinkAnimation active={isFetching}>
           <img
             src="assets/logo.svg"
-            alt={localize('com_ui_logo', { 0: startupConfig?.appTitle ?? 'V10 Assistant' })}
+            alt={localize('com_ui_logo', { 0: startupConfig?.appTitle ?? 'V10 Asistente' })}
           />
         </BlinkAnimation>
       </header>
 
-      <DisplayError />
-
-      <main className="v10-auth-main flex flex-grow flex-col items-center">
-        <div className="v10-auth-card">
-          {!hasStartupConfigError && !isFetching && cardTitle && (
-            <div className="v10-auth-card-header">{cardTitle}</div>
-          )}
-          <div className="v10-auth-card-body">
-            {children}
-            {!pathname.includes('2fa') &&
-              (pathname.includes('login') || pathname.includes('register')) && (
-                <SocialLoginRender startupConfig={startupConfig} />
-              )}
+      <main className="v10-auth-main">
+        <div className="v10-auth-center">
+          <DisplayError />
+          <div className="v10-auth-card">
+            {!hasStartupConfigError && !isFetching && cardTitle && (
+              <div className="v10-auth-card-header">{cardTitle}</div>
+            )}
+            <div className="v10-auth-card-body">
+              {children}
+              {!pathname.includes('2fa') &&
+                (pathname.includes('login') || pathname.includes('register')) && (
+                  <SocialLoginRender startupConfig={startupConfig} />
+                )}
+            </div>
           </div>
         </div>
       </main>
 
-      <div className="absolute bottom-0 left-0 md:m-4">
+      <div className="v10-auth-bottom">
         <ThemeSelector />
+        <Footer startupConfig={startupConfig} />
       </div>
-
-      <Footer startupConfig={startupConfig} />
     </div>
   );
 }

@@ -137,8 +137,8 @@ export default defineConfig(({ command }) => ({
       },
       includeAssets: [],
       manifest: {
-        name: 'V10 Assistant',
-        short_name: 'V10 Assistant',
+        name: 'V10 Asistente',
+        short_name: 'V10 Asistente',
         display: 'standalone',
         background_color: '#ffffff',
         theme_color: '#003592',

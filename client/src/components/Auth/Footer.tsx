@@ -22,7 +22,7 @@ function Footer({ startupConfig }: { startupConfig: TStartupConfig | null | unde
   );
 
   return (
-    <div className="v10-auth-footer m-4 flex justify-center gap-2" role="contentinfo">
+    <div className="v10-auth-footer" role="contentinfo">
       {privacyPolicyRender}
       {privacyPolicyRender && termsOfServiceRender && (
         <div className="v10-auth-footer-divider border-r-[1px]" />

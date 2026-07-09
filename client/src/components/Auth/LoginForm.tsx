@@ -69,7 +69,7 @@ const LoginForm: React.FC<TLoginFormProps> = ({ onSubmit, startupConfig, error, 
   return (
     <>
       {showResendLink && (
-        <div className="mb-3 rounded border border-[var(--v10-teal)] bg-white/70 px-2 py-2 text-[10px] text-[#606060]">
+        <div className="v10-auth-banner">
           {localize('com_auth_email_verification_resend_prompt')}
           <button
             type="button"
