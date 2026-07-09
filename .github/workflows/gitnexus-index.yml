@@ -1,13 +1,6 @@
 name: GitNexus Index
 
 on:
-  # PR branches are NOT auto-indexed — an embeddings run is too slow to
-  # spend on every PR push. Only main/dev are indexed automatically;
-  # individual PRs are indexed on demand via the /gitnexus command or a
-  # manual workflow_dispatch.
-  push:
-    branches: [main, dev]
-    paths-ignore: ['**.md', 'docs/**', 'LICENSE', '.github/**']
   workflow_dispatch:
     inputs:
       embeddings:
