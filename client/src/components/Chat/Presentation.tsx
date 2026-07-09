@@ -76,9 +76,9 @@ export default function Presentation({ children }: { children: React.ReactNode }
   }, [artifactsVisibility, artifacts, currentArtifactId]);
 
   return (
-    <DragDropWrapper className="relative flex w-full grow overflow-hidden bg-presentation">
+    <DragDropWrapper className="v10-chat-shell relative h-full min-h-0 w-full flex-1 overflow-hidden bg-presentation">
       <SidePanelGroup artifacts={artifactsElement}>
-        <main className="flex h-full flex-col overflow-y-auto" role="main">
+        <main className="flex h-full min-h-0 w-full flex-1 flex-col overflow-hidden" role="main">
           {children}
         </main>
       </SidePanelGroup>

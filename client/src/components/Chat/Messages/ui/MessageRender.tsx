@@ -208,7 +208,7 @@ const MessageRender = memo(function MessageRender({
         className={cn(
           'relative flex flex-col',
           hasParallelContent ? 'w-full' : 'w-11/12',
-          msg.isCreatedByUser ? 'user-turn' : 'agent-turn',
+          msg.isCreatedByUser ? 'user-turn v10-chat-message-user' : 'agent-turn v10-chat-message',
         )}
       >
         {!hasParallelContent && (

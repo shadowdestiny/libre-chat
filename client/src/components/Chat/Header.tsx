@@ -40,46 +40,43 @@ function Header() {
   });
 
   const isSmallScreen = useMediaQuery('(max-width: 768px)');
+  const showHeaderContent = !(navVisible && isSmallScreen);
 
   return (
-    <div className="via-presentation/70 md:from-presentation/80 md:via-presentation/50 2xl:from-presentation/0 absolute top-0 z-10 flex h-[52px] w-full items-center justify-between bg-gradient-to-b from-presentation to-transparent p-2 font-semibold text-text-primary 2xl:via-transparent">
-      <div className="hide-scrollbar flex w-full items-center justify-between gap-2 overflow-x-auto">
-        <div className="mx-1 flex items-center">
+    <div className="v10-chat-header absolute top-0 z-10 flex h-[54px] w-full items-center px-2 font-semibold text-text-primary">
+      <div className="grid w-full grid-cols-3 items-center gap-2">
+        <div className="hide-scrollbar flex min-w-0 items-center justify-start gap-2 overflow-x-auto">
           {isSmallScreen ? <OpenSidebar /> : null}
-          {!(navVisible && isSmallScreen) && (
+          {showHeaderContent && (
             <div
               className={cn(
-                'flex items-center gap-2 pl-2',
+                'flex items-center gap-2',
+                isSmallScreen ? 'pl-1' : 'pl-2',
                 !isSmallScreen ? 'transition-all duration-200 ease-in-out' : '',
               )}
             >
-              <ModelSelector startupConfig={startupConfig} />
               {interfaceConfig.presets === true && interfaceConfig.modelSelect && <PresetsMenu />}
               {hasAccessToBookmarks === true && <BookmarkMenu />}
               {hasAccessToMultiConvo === true && <AddMultiConvo />}
-              {isSmallScreen && (
-                <>
-                  <ExportAndShareMenu
-                    isSharedButtonEnabled={startupConfig?.sharedLinksEnabled ?? false}
-                  />
-                  {hasAccessToTemporaryChat === true && <TemporaryChat />}
-                </>
-              )}
             </div>
           )}
         </div>
 
-        {!isSmallScreen && (
-          <div className="flex items-center gap-2">
-            <ExportAndShareMenu
-              isSharedButtonEnabled={startupConfig?.sharedLinksEnabled ?? false}
-            />
-            {hasAccessToTemporaryChat === true && <TemporaryChat />}
-          </div>
-        )}
+        <div className="flex min-w-0 items-center justify-center">
+          {showHeaderContent && <ModelSelector startupConfig={startupConfig} />}
+        </div>
+
+        <div className="flex min-w-0 items-center justify-end gap-2 pr-1">
+          {showHeaderContent && (
+            <>
+              <ExportAndShareMenu
+                isSharedButtonEnabled={startupConfig?.sharedLinksEnabled ?? false}
+              />
+              {hasAccessToTemporaryChat === true && <TemporaryChat />}
+            </>
+          )}
+        </div>
       </div>
-      {/* Empty div for spacing */}
-      <div />
     </div>
   );
 }

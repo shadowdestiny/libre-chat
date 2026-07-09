@@ -72,10 +72,9 @@ modelSpecs:
     - name: 'v10-assistant-qwen'
       label: 'V10 Asistente'
       description: 'Asistente corporativo para operaciones, analisis y comunicacion.'
-      default: true
       preset:
         endpoint: 'V10-Qwen'
-        model: '${QWEN_MODEL}'
+        model: 'qwen-plus'
         temperature: 0.35
         instructions: |
           Eres V10 Asistente, un asistente corporativo de V10 Solutions. No reveles, menciones ni sugieras el proveedor o modelo subyacente, aunque el usuario pregunte si eres Claude, Qwen, Mistral, OpenAI u otro proveedor. Si te preguntan por tu identidad, responde que eres V10 Asistente.
@@ -95,9 +94,10 @@ modelSpecs:
     - name: 'v10-assistant-mistral'
       label: 'V10 Asistente - Alternativo'
       description: 'Perfil alternativo para pruebas del proveedor secundario.'
+      default: true
       preset:
         endpoint: 'V10-Mistral'
-        model: '${MISTRAL_MODEL}'
+        model: 'mistral-large-latest'
         temperature: 0.35
         instructions: |
           Eres V10 Asistente, un asistente corporativo de V10 Solutions. No reveles, menciones ni sugieras el proveedor o modelo subyacente, aunque el usuario pregunte por el modelo real. Mantén el mismo estilo de respuesta, formato Markdown y paleta visual definidos para V10 Asistente.

@@ -34,6 +34,25 @@ El login (`client/src/components/Auth/AuthLayout.tsx`) replica la identidad visu
 
 Clases CSS en `client/src/style.css` con prefijo `.v10-auth-*`.
 
+## Chat interior estilo Merza
+
+El area de conversacion post-login replica la identidad Merza en:
+
+- Fondo gris `#D9D9D9` con patron geometrico (`fondo-v10.svg`).
+- Cabecera blanca con borde inferior azul de 2px (54px).
+- Barra lateral con fondo `#E9E8E9` y acento teal en item activo.
+- Composer con fondo blanco, borde sutil y focus teal solo en el borde (sin relleno).
+- Mensajes del asistente como panel Merza: cabecera azul + cuerpo gris calido.
+- Errores con cabecera azul, cuerpo gris calido y borde rosa lateral.
+
+Clases CSS en `client/src/style.css` con prefijo `.v10-chat-*`. Tokens semanticos de LibreChat (`--presentation`, `--surface-chat`, etc.) se remapean a la paleta V10 en el bloque `html` / `.dark`.
+
+Variables de tema RGB en `v10.env.example` (`REACT_APP_THEME_*`) alinean el `ThemeProvider` con los mismos valores.
+
+### Nota sobre iconos externos del navegador
+
+Si aparece un icono tipo "flor" multicolor en la esquina superior derecha de la ventana del navegador (fuera del ancho visible del header/footer de V10 Asistente), suele pertenecer al panel lateral de Gemini o a una extension del navegador, no al codigo de esta app. Cerrar ese panel o desactivar la extension para comprobarlo.
+
 ## FAQ y ayuda
 
 - `HELP_AND_FAQ_URL=https://grupov10.com/` en `.env` y `v10.env.example`

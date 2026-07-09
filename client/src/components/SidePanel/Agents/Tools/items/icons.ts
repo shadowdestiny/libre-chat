@@ -63,7 +63,7 @@ const KIND_FALLBACK_ICONS: Record<AgentItem['kind'], ItemIcon> = {
   },
   mcp: {
     Icon: Server,
-    colorClass: 'bg-violet-500/15 text-violet-600 dark:text-violet-300',
+    colorClass: 'bg-teal-500/15 text-teal-600 dark:text-teal-300',
   },
   skill: {
     Icon: Zap,

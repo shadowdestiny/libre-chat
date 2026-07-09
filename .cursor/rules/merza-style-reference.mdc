@@ -48,3 +48,40 @@ Defined in `client/src/style.css` under `:root` and `.dark`:
 - Match Merza **visual identity**, not legacy implementation
 - Use `--v10-auth-*` variables; do not hardcode auth colors outside `style.css`
 - Background patterns: `fondo-v10.svg` (light), `fondo-v10-dark.svg` (dark)
+
+## Chat interior CSS tokens (`--v10-chat-*`)
+
+Defined in `client/src/style.css` under `:root` and `.dark`:
+
+| Token | Light | Dark |
+|-------|-------|------|
+| `--v10-chat-page-bg` | `#d9d9d9` | `#121828` |
+| `--v10-chat-page-pattern` | `fondo-v10.svg` | `fondo-v10-dark.svg` |
+| `--v10-chat-header-bg` | `#ffffff` | `#0d1b3e` |
+| `--v10-chat-sidebar-bg` | `#e9e8e9` | `#1e2a45` |
+| `--v10-chat-composer-bg` | `#e9e8e9` | `#2a3550` |
+| `--v10-chat-panel-body-bg` | `#e1e0dc` | `#1e2a45` |
+
+Semantic LibreChat tokens (`--presentation`, `--surface-chat`, `--surface-primary-alt`, etc.) are remapped to `--v10-chat-*` in the `html` / `.dark` blocks.
+
+## Chat interior classes
+
+| Element | Class |
+|---------|-------|
+| Main shell | `.v10-chat-shell` |
+| Header bar | `.v10-chat-header` |
+| Sidebar | `.v10-chat-sidebar` |
+| Composer | `.v10-chat-composer` |
+| Assistant message panel | `.v10-chat-message` on `.agent-turn` |
+| User message accent | `.v10-chat-message-user` on `.user-turn` |
+| Error alert | `.v10-chat-error` / `.v10-chat-error-header` / `.v10-chat-error-body` |
+| Footer | `.v10-chat-footer` |
+| Landing avatar | `.v10-chat-landing-icon` |
+| Conversation starters | `.v10-chat-starter` |
+
+## Chat rules
+
+- Use `--v10-chat-*` variables; do not hardcode chat colors outside `style.css`
+- Composer focus: teal background + black text (same as auth inputs)
+- Assistant messages: blue header + warm-gray body (Merza fieldset pattern)
+- Errors: blue header + warm-gray body; rose accent on left border only

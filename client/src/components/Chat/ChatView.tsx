@@ -100,22 +100,24 @@ function ChatView({ index = 0, project }: { index?: number; project?: TChatProje
       <ChatContext.Provider value={chatHelpers}>
         <AddedChatContext.Provider value={addedChatHelpers}>
           <Presentation>
-            <div className="relative flex h-full w-full flex-col">
+            <div className="relative flex h-full min-h-0 w-full min-w-0 flex-col">
               <Header />
               <>
                 <div
                   className={cn(
-                    'flex flex-col',
+                    'flex w-full min-w-0 flex-col',
                     isLandingPage
                       ? 'flex-1 items-center justify-end sm:justify-center'
-                      : 'h-full overflow-y-auto',
+                      : 'min-h-0 flex-1',
                   )}
                 >
                   {content}
                   <div
                     className={cn(
                       'w-full',
-                      isLandingPage && 'max-w-3xl transition-all duration-200 xl:max-w-4xl',
+                      isLandingPage
+                        ? 'max-w-3xl transition-all duration-200 xl:max-w-4xl'
+                        : 'flex-shrink-0',
                     )}
                   >
                     {isProjectLandingPage && project && <ProjectLandingChip project={project} />}

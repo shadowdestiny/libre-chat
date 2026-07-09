@@ -14,7 +14,7 @@ function DragDropArea({ children, className }: DragDropWrapperProps) {
   const isActive = canDrop && isOver;
 
   return (
-    <div ref={drop} className={cn('relative flex h-full w-full', className)}>
+    <div ref={drop} className={cn('relative flex h-full min-h-0 w-full flex-col', className)}>
       {children}
       {/** Always render overlay to avoid mount/unmount overhead */}
       <DragDropOverlay isActive={isActive} />

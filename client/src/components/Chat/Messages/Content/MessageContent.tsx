@@ -41,19 +41,19 @@ const LoadingFallback = () => (
 const ErrorBox = ({
   children,
   className = '',
+  errorLabel,
 }: {
   children: React.ReactNode;
   className?: string;
+  errorLabel: string;
 }) => (
   <div
     role="alert"
     aria-live="assertive"
-    className={cn(
-      'rounded-xl border border-red-500/20 bg-red-500/5 px-3 py-2 text-sm text-gray-600 dark:text-gray-200',
-      className,
-    )}
+    className={cn('v10-chat-error', className)}
   >
-    {children}
+    <div className="v10-chat-error-header">{errorLabel}</div>
+    <div className="v10-chat-error-body">{children}</div>
   </div>
 );
 
@@ -64,8 +64,9 @@ const ConnectionError = ({ message }: { message?: TMessage }) => {
     <Suspense fallback={<LoadingFallback />}>
       <DelayedRender delay={DELAYED_ERROR_TIMEOUT}>
         <Container message={message}>
-          <div className="mt-2 rounded-xl border border-red-500/20 bg-red-50/50 px-4 py-3 text-sm text-red-700 shadow-sm transition-all dark:bg-red-950/30 dark:text-red-100">
-            {localize('com_ui_error_connection')}
+          <div className="v10-chat-error mt-2" role="alert" aria-live="assertive">
+            <div className="v10-chat-error-header">{localize('com_ui_error')}</div>
+            <div className="v10-chat-error-body">{localize('com_ui_error_connection')}</div>
           </div>
         </Container>
       </DelayedRender>
@@ -78,13 +79,15 @@ export const ErrorMessage = ({
   message,
   className = '',
 }: Pick<TDisplayProps, 'text' | 'className'> & { message?: TMessage }) => {
+  const localize = useLocalize();
+
   if (text === ERROR_CONNECTION_TEXT) {
     return <ConnectionError message={message} />;
   }
 
   return (
     <Container message={message}>
-      <ErrorBox className={className}>
+      <ErrorBox className={className} errorLabel={localize('com_ui_error')}>
         <Error text={text} />
       </ErrorBox>
     </Container>
