@@ -1,0 +1,50 @@
+---
+description: Merza (wms-www) visual reference for LibreChat frontend styling
+globs: client/**/*.{css,tsx,ts}
+alwaysApply: false
+---
+
+# Merza Style Reference
+
+Visual reference: Merza login (geometric teal background, white top bar, compact LOGIN card).
+
+Code reference: `D:\Workspace\v10\FORKs\wms-www`
+
+## Layout
+
+Auth shell uses CSS grid 3 rows in `AuthLayout.tsx`:
+
+- `auto` — top bar (logo V10)
+- `1fr` — main centered vertically (`align-items: center`)
+- `auto` — bottom bar (theme toggle + legal links)
+
+Responsive: `max-width: clamp(260px, 92vw, 360px)`, breakpoints at 480px and 768px.
+
+## Auth CSS tokens (`--v10-auth-*`)
+
+Defined in `client/src/style.css` under `:root` and `.dark`:
+
+| Token | Light | Dark |
+|-------|-------|------|
+| `--v10-auth-page-bg` | `#d9d9d9` | `#121828` |
+| `--v10-auth-page-pattern` | `fondo-v10.svg` | `fondo-v10-dark.svg` |
+| `--v10-auth-topbar-bg` | `#ffffff` | `#0d1b3e` |
+| `--v10-auth-card-body-bg` | `#e1e0dc` | `#1e2a45` |
+
+## Login classes
+
+| Element | Class |
+|---------|-------|
+| Page | `.v10-auth-page` |
+| Top bar | `.v10-auth-topbar` |
+| Main (centered) | `.v10-auth-main` / `.v10-auth-center` |
+| Card | `.v10-auth-card` |
+| Inputs | `.v10-auth-input` |
+| Submit | `.v10-auth-button` (excluded from global teal submit rule) |
+| Bottom bar | `.v10-auth-bottom` |
+
+## Rules
+
+- Match Merza **visual identity**, not legacy implementation
+- Use `--v10-auth-*` variables; do not hardcode auth colors outside `style.css`
+- Background patterns: `fondo-v10.svg` (light), `fondo-v10-dark.svg` (dark)

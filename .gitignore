@@ -140,6 +140,9 @@ helm/**/.values.yaml
 /.claude/
 /.codex/
 /.cursor/
+!.cursor/rules/
+!.cursor/rules/v10-brand.mdc
+!.cursor/rules/merza-style-reference.mdc
 /.copilot/
 /.aider/
 /.openai/

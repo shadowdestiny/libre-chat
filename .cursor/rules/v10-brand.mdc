@@ -1,0 +1,61 @@
+---
+description: V10 brand identity and legal links for LibreChat fork
+alwaysApply: true
+---
+
+# V10 Brand
+
+Canonical brand reference for this fork (derived from *Manual Estilos Grupo V10*). Implementation details: `docs/v10-personalizacion.md`.
+
+## Identity
+
+- Product name: **V10 Asistente** (never LibreChat or underlying model provider names in user-facing UI)
+- Company footer: **V10 Solutions**
+- Logo assets: `client/public/assets/logo.svg`, `logo-v10.png`
+- Official sources (Grupo V10 web, 2024):
+  - PNG: `https://grupov10.com/wp-content/uploads/2024/01/logotipo-v10-principal.png`
+  - SVG: `https://grupov10.com/wp-content/uploads/2024/01/logotipo-v10.svg`
+
+## Palette
+
+| Token | Hex | Pantone | Use |
+|-------|-----|---------|-----|
+| Primary | `#003592` | 661 C | Headers, borders, links, logo on light backgrounds |
+| Secondary | `#6BDAD5` | 3242 C | Accents, decorative lines |
+| Tertiary | `#00B0AB` | 326 C | Submit buttons, input focus |
+| Warm gray | `#E1E0DC` | Cool Gray 1 C | Card backgrounds |
+| Accent rose | `#FF6287` | — | Highlights |
+| Accent green | `#00D992` | — | Success states |
+| Accent yellow | `#FFB615` | — | Warnings |
+
+Use CSS variables in `client/src/style.css`: `--v10-blue`, `--v10-teal`, `--v10-teal-light`, `--v10-warm-gray`.
+
+## Typography
+
+- **IBM Plex Sans** (400 Regular, 500 Medium, 700 Bold for emphasis; Light 300 only when needed) for all UI and communication
+- Logo wordmark uses **CS Harley Regular** (logotype only — do not use for UI text)
+- Fonts live in `client/public/fonts/`; do not load from Google Fonts
+- Prefer Medium (500) for UI labels and buttons; Regular (400) for body text
+
+## Legal links
+
+Always point to Grupo V10:
+
+- Privacy: `https://grupov10.com/politica-de-privacidad/`
+- Terms: `https://grupov10.com/aviso-legal/`
+- FAQ: `https://grupov10.com/` (`HELP_AND_FAQ_URL`)
+
+Configured in `librechat.yaml` and `.env`.
+
+## Logo usage
+
+- Browser tab: `favicon-16x16.png`, `favicon-32x32.png`
+- Login top bar and endpoints: `assets/logo.svg`
+- Use only official V10 logotypes from repo assets or Grupo V10 URLs above
+- Never substitute third-party or provider logos
+- Do not condense, stretch, deform, or change logo proportions
+- Do not recolor the logo or change its typography
+- Keep clear space around the logo (constructive grid / *área de resguardo*)
+- Minimum print size: 1.5 cm; digital may scale down only while remaining legible
+- On black or 50% black backgrounds use the negative (white) logo variant
+- On primary blue (`#003592`) or secondary teal (`#6BDAD5`) use the approved contrast variant

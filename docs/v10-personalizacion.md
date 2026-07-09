@@ -41,7 +41,7 @@ Clases CSS en `client/src/style.css` con prefijo `.v10-auth-*`.
 
 ## Paleta
 
-La paleta sale del manual de marca en `Marca/Manual Uso de Marca V10.pdf` y coincide con Merza:
+La paleta oficial esta documentada en `.cursor/rules/v10-brand.mdc` (Manual Estilos Grupo V10) y coincide con Merza:
 
 | Uso | Color |
 | --- | --- |
