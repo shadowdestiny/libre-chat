@@ -3027,3 +3027,109 @@ html {
 .sharepoint-picker-bg {
   background-color: #f5f5f5;
 }
+
+:root {
+  --v10-blue: #003592;
+  --v10-teal: #00b0ab;
+  --v10-teal-light: #6bdad5;
+  --v10-warm-gray: #e1e0dc;
+  --v10-rose: #ff6287;
+  --v10-green: #00d992;
+  --v10-yellow: #ffb615;
+}
+
+@font-face {
+  font-display: swap;
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 400;
+  src: url('$fonts/ibm-plex-sans-regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-display: swap;
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 500;
+  src: url('$fonts/ibm-plex-sans-medium.woff2') format('woff2');
+}
+
+@font-face {
+  font-display: swap;
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 700;
+  src: url('$fonts/ibm-plex-sans-bold.woff2') format('woff2');
+}
+
+html,
+body,
+#root {
+  font-family: 'IBM Plex Sans', Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+html {
+  --brand-purple: var(--v10-blue);
+  --surface-submit: var(--v10-teal);
+  --surface-submit-hover: #008a87;
+  --ring-primary: var(--v10-blue);
+  --border-xheavy: var(--v10-blue);
+}
+
+.dark {
+  --brand-purple: var(--v10-teal-light);
+  --surface-submit: var(--v10-teal);
+  --surface-submit-hover: var(--v10-teal-light);
+  --ring-primary: var(--v10-teal-light);
+}
+
+button[type='submit'],
+[data-testid='send-button'],
+.bg-token-surface-submit {
+  background-color: var(--v10-teal) !important;
+  color: #000 !important;
+}
+
+button[type='submit']:hover,
+[data-testid='send-button']:hover,
+.bg-token-surface-submit:hover {
+  background-color: var(--v10-teal-light) !important;
+}
+
+.prose table,
+.markdown table {
+  border: 1px solid var(--v10-warm-gray);
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.prose th,
+.markdown th {
+  background: var(--v10-blue);
+  color: #fff;
+  font-weight: 600;
+}
+
+.prose td,
+.prose th,
+.markdown td,
+.markdown th {
+  border: 1px solid var(--v10-warm-gray);
+  padding: 0.5rem 0.625rem;
+}
+
+.prose blockquote,
+.markdown blockquote {
+  border-left-color: var(--v10-teal);
+  background: rgba(107, 218, 213, 0.12);
+}
+
+.prose a,
+.markdown a {
+  color: var(--v10-blue);
+}
+
+.dark .prose a,
+.dark .markdown a {
+  color: var(--v10-teal-light);
+}

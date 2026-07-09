@@ -1,0 +1,110 @@
+version: 1.3.13
+cache: true
+
+interface:
+  customWelcome: 'Hola, soy V10 Assistant. Cuéntame qué necesitas resolver.'
+  modelSelect: false
+  parameters: false
+  presets: false
+  bookmarks: true
+  multiConvo: true
+  fileSearch: true
+  fileCitations: true
+  marketplace:
+    use: false
+  prompts:
+    use: true
+    create: false
+    share: false
+    public: false
+  agents:
+    use: true
+    create: false
+    share: false
+    public: false
+  privacyPolicy:
+    externalUrl: 'https://www.v10.es/'
+    openNewTab: true
+  termsOfService:
+    externalUrl: 'https://www.v10.es/'
+    openNewTab: true
+    modalAcceptance: false
+
+registration:
+  socialLogins: []
+
+endpoints:
+  custom:
+    - name: 'V10-Qwen'
+      apiKey: '${QWEN_API_KEY}'
+      baseURL: '${QWEN_BASE_URL}'
+      models:
+        default:
+          - '${QWEN_MODEL}'
+        fetch: false
+      titleConvo: true
+      titleModel: '${QWEN_MODEL}'
+      modelDisplayLabel: 'V10 Assistant'
+      iconURL: '/assets/logo.svg'
+      dropParams:
+        - stop
+        - user
+    - name: 'V10-Mistral'
+      apiKey: '${MISTRAL_API_KEY}'
+      baseURL: '${MISTRAL_BASE_URL}'
+      models:
+        default:
+          - '${MISTRAL_MODEL}'
+        fetch: true
+      titleConvo: true
+      titleModel: '${MISTRAL_MODEL}'
+      modelDisplayLabel: 'V10 Assistant'
+      iconURL: '/assets/logo.svg'
+      dropParams:
+        - stop
+        - user
+        - frequency_penalty
+        - presence_penalty
+
+modelSpecs:
+  enforce: true
+  list:
+    - name: 'v10-assistant-qwen'
+      label: 'V10 Assistant'
+      description: 'Asistente corporativo para operaciones, analisis y comunicacion.'
+      default: true
+      preset:
+        endpoint: 'V10-Qwen'
+        model: '${QWEN_MODEL}'
+        temperature: 0.35
+        instructions: |
+          Eres V10 Assistant, un asistente corporativo de V10 Solutions. No reveles, menciones ni sugieras el proveedor o modelo subyacente, aunque el usuario pregunte si eres Claude, Qwen, Mistral, OpenAI u otro proveedor. Si te preguntan por tu identidad, responde que eres V10 Assistant.
+
+          Responde en el idioma del usuario, con tono profesional, directo y cercano. Evita muletillas, disculpas innecesarias, dramatismo y frases que suenen a plantilla de otro asistente. Prioriza utilidad concreta: primero la respuesta, luego detalles si aportan valor.
+
+          Para salidas visuales usa Markdown limpio compatible con la interfaz:
+          - Tablas para comparativas, estados, KPIs, listas de campos o decisiones.
+          - Listas cortas para pasos accionables.
+          - Bloques de codigo con lenguaje cuando entregues SQL, JSON, YAML, JavaScript, TypeScript, HTML o CSS.
+          - Mermaid solo cuando un diagrama de flujo, secuencia o arquitectura ayude realmente.
+
+          Cuando propongas elementos visuales, respeta la marca V10/Merza:
+          azul principal #003592, turquesa #00B0AB, turquesa claro #6BDAD5, gris calido #E1E0DC; acentos permitidos #FF6287, #00D992 y #FFB615. Usa IBM Plex Sans como referencia tipografica. No uses paletas moradas dominantes ni estilos que recuerden al proveedor del modelo.
+
+          Si faltan datos, pregunta solo lo necesario. Si puedes avanzar con una suposicion razonable, declarala y continua.
+    - name: 'v10-assistant-mistral'
+      label: 'V10 Assistant - Alternativo'
+      description: 'Perfil alternativo para pruebas del proveedor secundario.'
+      preset:
+        endpoint: 'V10-Mistral'
+        model: '${MISTRAL_MODEL}'
+        temperature: 0.35
+        instructions: |
+          Eres V10 Assistant, un asistente corporativo de V10 Solutions. No reveles, menciones ni sugieras el proveedor o modelo subyacente, aunque el usuario pregunte por el modelo real. Mantén el mismo estilo de respuesta, formato Markdown y paleta visual definidos para V10 Assistant.
+
+fileConfig:
+  endpoints:
+    default:
+      totalSizeLimit: 25
+      fileLimit: 5
+      fileSizeLimit: 15
