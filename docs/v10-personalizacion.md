@@ -9,7 +9,9 @@ He dejado esta instancia para que se presente como `V10 Assistant`, no como Libr
 - `librechat.yaml`: endpoints visibles, model specs e instrucciones de sistema.
 - `docker-compose.override.yml`: build local y volumen de configuracion.
 - `client/src/style.css`: ajustes visuales de marca para la interfaz y Markdown.
-- `client/public/assets/logo.svg`: icono visible para endpoints/agentes.
+- `client/public/assets/logo-v10.png`: logo corporativo de V10 usado como fuente para los iconos.
+- `client/public/assets/logo.svg`: wrapper del logo que usa LibreChat en login y endpoints/agentes.
+- `client/public/assets/favicon-16x16.png`, `favicon-32x32.png`, `apple-touch-icon-180x180.png`, `icon-192x192.png` y `maskable-icon.png`: iconos de navegador/PWA generados desde el logo V10.
 
 ## Paleta
 
