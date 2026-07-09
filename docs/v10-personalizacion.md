@@ -7,7 +7,7 @@ He dejado esta instancia para que se presente como `V10 Assistant`, no como Libr
 - `.env`: titulo, secretos locales, claves de proveedor y tema RGB.
 - `v10.env.example`: plantilla sin secretos para recrear el `.env`.
 - `librechat.yaml`: endpoints visibles, model specs e instrucciones de sistema.
-- `docker-compose.override.yml`: build local y volumen de configuracion.
+- `docker-compose.v10.override.example.yml`: plantilla de override (copiar a `docker-compose.override.yml`).
 - `client/src/style.css`: ajustes visuales de marca para la interfaz y Markdown.
 - `client/public/assets/logo-v10.png`: logo corporativo de V10 usado como fuente para los iconos.
 - `client/public/assets/logo.svg`: wrapper del logo que usa LibreChat en login y endpoints/agentes.
@@ -98,13 +98,19 @@ Las instrucciones viven en `modelSpecs.list[].preset.instructions`. Puntos clave
 
 1. Crear `.env` a partir de `v10.env.example` y generar los secretos locales.
 2. Rellenar al menos una clave: `QWEN_API_KEY` o `MISTRAL_API_KEY`.
-3. Ejecutar:
+3. Copiar el override V10:
+
+```powershell
+copy docker-compose.v10.override.example.yml docker-compose.override.yml
+```
+
+4. Ejecutar:
 
 ```powershell
 docker compose up -d --build
 ```
 
-3. Abrir `http://localhost:3080`.
+5. Abrir `http://localhost:3080`.
 
 Los datos quedan persistidos en:
 

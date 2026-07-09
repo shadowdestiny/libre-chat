@@ -1,0 +1,19 @@
+# V10 Asistente — override de Docker Compose
+#
+# Copiar a docker-compose.override.yml antes del primer arranque:
+#   copy docker-compose.v10.override.example.yml docker-compose.override.yml
+#
+# El docker-compose.yml base usa imágenes upstream de LibreChat. Este override:
+# - Construye la imagen local con branding y frontend V10 (Dockerfile del repo).
+# - Monta librechat.yaml para aplicar cambios de configuración sin reconstruir.
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: v10-assistant:local
+    volumes:
+      - type: bind
+        source: ./librechat.yaml
+        target: /app/librechat.yaml

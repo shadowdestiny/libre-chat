@@ -131,7 +131,7 @@ export default function useMessageActions(props: TMessageActions) {
     } else if (assistant) {
       return assistant.name ?? 'Assistant';
     } else {
-      return message?.sender;
+      return localize('com_ui_v10_assistant');
     }
   }, [message, agent, assistant, UsernameDisplay, user, localize]);
 

@@ -47,7 +47,13 @@ docker compose version
 2. Editar `.env`:
    - Generar secretos locales (`CREDS_KEY`, `CREDS_IV`, `JWT_SECRET`, `JWT_REFRESH_SECRET`, `MEILI_MASTER_KEY`, etc.).
    - Configurar al menos una clave de modelo: `QWEN_API_KEY` o `MISTRAL_API_KEY`.
-3. Revisar [`librechat.yaml`](librechat.yaml) (endpoints, model specs, instrucciones del asistente).
+3. Copiar el override V10 (obligatorio para build local y montar `librechat.yaml`):
+
+   ```powershell
+   copy docker-compose.v10.override.example.yml docker-compose.override.yml
+   ```
+
+4. Revisar [`librechat.yaml`](librechat.yaml) (endpoints, model specs, instrucciones del asistente).
 
 ---
 
@@ -191,7 +197,8 @@ npm run frontend:dev   # puerto 3090
 | `packages/data-schemas/` | Modelos de base de datos |
 | `librechat.yaml` | Configuración de endpoints, modelos e interfaz |
 | `docker-compose.yml` | Stack base de servicios |
-| `docker-compose.override.yml` | Build y ajustes V10 (imagen local, `librechat.yaml`) |
+| `docker-compose.v10.override.example.yml` | Plantilla de override V10 (copiar a `docker-compose.override.yml`) |
+| `docker-compose.override.yml` | Build local e imagen V10 (generado al copiar la plantilla) |
 
 ---
 
