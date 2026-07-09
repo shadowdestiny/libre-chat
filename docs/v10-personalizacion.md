@@ -65,3 +65,10 @@ Los datos quedan persistidos en:
 - `meili_data_v1.35.1/` para Meilisearch.
 - volumen Docker `libre-chat_v10_pgdata` para pgvector/RAG.
 - `uploads/`, `images/`, `logs/` como bind mounts locales.
+
+## Enlaces legales
+
+He apuntado las secciones legales de LibreChat a la web publica de Grupo V10:
+
+- Privacidad: `https://grupov10.com/politica-de-privacidad/`
+- Terminos de uso / aviso legal: `https://grupov10.com/aviso-legal/`

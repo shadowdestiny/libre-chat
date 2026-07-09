@@ -23,10 +23,10 @@ interface:
     share: false
     public: false
   privacyPolicy:
-    externalUrl: 'https://www.v10.es/'
+    externalUrl: 'https://grupov10.com/politica-de-privacidad/'
     openNewTab: true
   termsOfService:
-    externalUrl: 'https://www.v10.es/'
+    externalUrl: 'https://grupov10.com/aviso-legal/'
     openNewTab: true
     modalAcceptance: false
 
