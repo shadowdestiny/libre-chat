@@ -1,0 +1,41 @@
+---
+description: Git commit author identity for V10 corporate policy
+alwaysApply: true
+---
+
+# Git Commit Author (V10)
+
+All commits created by the agent in this repository must use the corporate identity below until V10 explicitly authorizes a different attribution.
+
+## Required identity
+
+- **Name:** Luis Marin
+- **Email:** luis.marin@v10.solutions
+
+Never use `lmarin@fs16.solutions`, agent names, or Cursor/AI as author or committer.
+
+## How to commit
+
+Do **not** change `git config` (global or local). Set identity per commit via environment variables:
+
+**PowerShell:**
+
+```powershell
+$env:GIT_AUTHOR_NAME = "Luis Marin"
+$env:GIT_AUTHOR_EMAIL = "luis.marin@v10.solutions"
+$env:GIT_COMMITTER_NAME = "Luis Marin"
+$env:GIT_COMMITTER_EMAIL = "luis.marin@v10.solutions"
+git commit -m "message"
+```
+
+**Bash / Git Bash:**
+
+```bash
+export GIT_AUTHOR_NAME="Luis Marin"
+export GIT_AUTHOR_EMAIL="luis.marin@v10.solutions"
+export GIT_COMMITTER_NAME="Luis Marin"
+export GIT_COMMITTER_EMAIL="luis.marin@v10.solutions"
+git commit -m "message"
+```
+
+For amend or single-author commits, `--author="Luis Marin <luis.marin@v10.solutions>"` is acceptable when committer env vars are also set.
