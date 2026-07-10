@@ -41,3 +41,5 @@ git commit -m "message"
 ```
 
 For amend or single-author commits, `--author="Luis Marin <luis.marin@v10.solutions>"` is acceptable when committer env vars are also set.
+
+After every commit, verify the message does not contain `Co-authored-by: Cursor`. If the environment injects it, rewrite the commit with `git commit-tree` (no hooks) or amend from a message file via Git Bash, then confirm with `git log -1 --format=%B`.
