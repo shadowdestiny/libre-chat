@@ -143,6 +143,7 @@ helm/**/.values.yaml
 !.cursor/rules/
 !.cursor/rules/v10-brand.mdc
 !.cursor/rules/merza-style-reference.mdc
+!.cursor/rules/git-commit-author.mdc
 /.copilot/
 /.aider/
 /.openai/
