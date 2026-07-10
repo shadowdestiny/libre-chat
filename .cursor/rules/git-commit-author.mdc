@@ -14,6 +14,8 @@ All commits created by the agent in this repository must use the corporate ident
 
 Never use `lmarin@fs16.solutions`, agent names, or Cursor/AI as author or committer.
 
+Do **not** add `Co-authored-by: Cursor` (or any agent co-author trailer) to commit messages. Commits must show only the corporate identity on GitHub.
+
 ## How to commit
 
 Do **not** change `git config` (global or local). Set identity per commit via environment variables:
