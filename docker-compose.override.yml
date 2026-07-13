@@ -13,6 +13,24 @@ services:
         target: /app/librechat.yaml
         read_only: true
 
+  mcp-merza:
+    build:
+      context: ./mcp/merza
+      dockerfile: Dockerfile
+    image: v10/mcp-merza:latest
+    container_name: v10-assistant-mcp-merza
+    restart: always
+    environment:
+      - VDDBUSR=${VDDBUSR}
+      - VDDBPWD=${VDDBPWD}
+      - VDDBHOST=${VDDBHOST}
+      - VDDBPORT=${VDDBPORT:-1521}
+      - VDDBSVC=${VDDBSVC}
+      - MCP_MERZA_SCHEMA=${MCP_MERZA_SCHEMA:-MERZA}
+      - MCP_MERZA_PORT=${MCP_MERZA_PORT:-3100}
+      - MCP_MERZA_MAX_ROWS=${MCP_MERZA_MAX_ROWS:-200}
+      - MCP_MERZA_QUERY_TIMEOUT=${MCP_MERZA_QUERY_TIMEOUT:-30}
+
   admin-panel:
     container_name: v10-assistant-admin
 

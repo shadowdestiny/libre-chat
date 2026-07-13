@@ -1,0 +1,28 @@
+{
+  "name": "@v10/mcp-merza",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Servidor MCP de solo lectura para la base de datos Oracle de Merza",
+  "type": "module",
+  "main": "dist/server.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "dev": "tsc && node dist/server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "express": "^4.21.2",
+    "oracledb": "^6.8.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^24.0.0",
+    "@types/oracledb": "^6.5.2",
+    "typescript": "^5.7.3"
+  }
+}

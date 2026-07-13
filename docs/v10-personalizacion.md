@@ -85,14 +85,27 @@ De cara al cliente final dejo `modelSelect: false`, asi no se ve un selector tec
 
 ## Instrucciones al modelo
 
-Las instrucciones viven en `modelSpecs.list[].preset.instructions`. Puntos clave:
+Las instrucciones viven en `modelSpecs.list[].preset.instructions`. El mismo bloque completo esta duplicado en ambos specs (`v10-assistant-qwen` y `v10-assistant-mistral`) — antes el spec por defecto (Mistral) solo tenia una referencia vaga y no aplicaba las reglas de formato. Puntos clave:
 
-- Identidad: siempre responder como `V10 Assistant`.
-- No revelar proveedor/modelo subyacente.
+- Identidad: siempre responder como `V10 Asistente`; no revelar proveedor/modelo subyacente.
 - Responder en el idioma del usuario.
-- Usar Markdown limpio: tablas, listas, bloques de codigo y Mermaid cuando aporte valor.
-- Respetar paleta V10/Merza al proponer salidas visuales.
+- Formato de salida obligatorio: solo Markdown/GFM (sin HTML, estilos inline ni Mermaid, porque el frontend no los renderiza — no hay `rehype-raw` ni plugin Mermaid en `client/src/components/Chat/Messages/Content/markdownConfig.ts`).
+- Tablas GFM con cabeceras en espanol, numeros alineados a la derecha, totales en negrita; fechas `DD/MM/AAAA`.
+- Reportes: abrir con `**📊 Informe V10 — <titulo>**`, resumen breve, tabla, y fecha de generacion en cursiva.
+- Paleta V10/Merza solo cuando el usuario pida disenar elementos visuales/CSS/documentos externos.
 - Pedir aclaraciones solo cuando sean necesarias.
+
+Limitacion tecnica importante: el LLM no puede "pintar" colores en el chat. Los colores reales de tablas y mensajes los aplica el CSS del frontend (`client/src/style.css`, clases `.v10-chat-*`). Cambiar el aspecto visual de las tablas del chat es trabajo de frontend, no de instrucciones.
+
+## MCP Merza (BD Oracle, solo lectura)
+
+Servidor MCP propio en `mcp/merza/` (TypeScript + `@modelcontextprotocol/sdk` + `node-oracledb` modo Thin) que expone la base de datos Oracle de Merza al asistente en modo solo lectura. Detalle completo en `mcp/merza/README.md`.
+
+- Tools: `list_tables`, `describe_table`, `run_query` (solo SELECT validado, tope de filas), `list_procedures`, `describe_procedure` (metadatos, sin ejecucion).
+- Despliegue: servicio `mcp-merza` en `docker-compose.override.yml` (contenedor aparte, sin puertos publicados al host; la imagen de LibreChat no se toca).
+- Conexion configurada por env vars `VDDB*` y `MCP_MERZA_*` en `.env` (plantilla en `v10.env.example`) — cambiar de BD no requiere rebuild.
+- Declarado en `librechat.yaml` bajo `mcpServers.merza` (`type: streamable-http`, `url: http://mcp-merza:3100/mcp`).
+- Las tools MCP se exponen via el runtime de Agents de LibreChat: hay que crear como admin un Agent "V10 Asistente" con las tools de `merza` habilitadas (en `librechat.yaml` ya esta `agents.use: true`, `create: false`).
 
 ## Arranque
 
