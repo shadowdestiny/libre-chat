@@ -25,6 +25,22 @@ services:
       - MCP_MERZA_MAX_ROWS=${MCP_MERZA_MAX_ROWS:-200}
       - MCP_MERZA_QUERY_TIMEOUT=${MCP_MERZA_QUERY_TIMEOUT:-30}
 
+  mcp-pdf:
+    build:
+      context: ./mcp/pdf
+      dockerfile: Dockerfile
+    image: v10/mcp-pdf:latest
+    restart: always
+    ports:
+      - '3200:3200'
+    environment:
+      - MCP_PDF_PORT=${MCP_PDF_PORT:-3200}
+      - MCP_PDF_PUBLIC_URL=${MCP_PDF_PUBLIC_URL:-http://localhost:3200}
+      - MCP_PDF_TTL_MINUTES=${MCP_PDF_TTL_MINUTES:-30}
+      - MCP_PDF_DATA_DIR=${MCP_PDF_DATA_DIR:-/data/pdfs}
+    volumes:
+      - v10_pdf_data:/data/pdfs
+
   api:
     build:
       context: .
@@ -34,3 +50,6 @@ services:
       - type: bind
         source: ./librechat.yaml
         target: /app/librechat.yaml
+
+volumes:
+  v10_pdf_data:

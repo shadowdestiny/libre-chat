@@ -30,11 +30,11 @@ export const registerTools = (server: McpServer, config: MerzaConfig): void => {
            FROM all_objects
           WHERE owner = :owner
             AND object_type IN ('TABLE', 'VIEW')
-            AND object_name LIKE :like
+            AND object_name LIKE :name_filter
           ORDER BY object_type, object_name`,
         1000,
         config.queryTimeoutSeconds,
-        { owner: config.schema, like },
+        { owner: config.schema, name_filter: like },
       );
       return asText(result.rows);
     },
@@ -133,11 +133,11 @@ export const registerTools = (server: McpServer, config: MerzaConfig): void => {
         `SELECT object_name AS "name", procedure_name AS "procedure", object_type AS "type"
            FROM all_procedures
           WHERE owner = :owner
-            AND object_name LIKE :like
+            AND object_name LIKE :name_filter
           ORDER BY object_name, subprogram_id`,
         1000,
         config.queryTimeoutSeconds,
-        { owner: config.schema, like },
+        { owner: config.schema, name_filter: like },
       );
       return asText(result.rows);
     },

@@ -58,7 +58,13 @@ const MermaidHeader: React.FC<MermaidHeaderProps> = memo(
 
     return (
       <div className={cn('flex items-center justify-between gap-1 px-2 py-1', className)}>
-        <span className="rounded text-xs font-medium text-text-secondary">
+        <span className="flex items-center gap-2 rounded text-xs font-medium text-text-secondary">
+          <img
+            src="/assets/logo-v10.png"
+            alt="V10"
+            className="h-5 w-5 select-none"
+            draggable={false}
+          />
           {localize('com_ui_mermaid')}
         </span>
         <div className={cn('flex items-center gap-1', actionsClassName)}>

@@ -4,6 +4,7 @@ import {
   artifactFlowchartConfig,
   inlineFlowchartConfig,
   getMermaidFiles,
+  stripMermaidThemeOverrides,
 } from '~/utils/mermaid';
 
 const makeSvg = (clusters: string): Element => {
@@ -16,6 +17,32 @@ const makeSvg = (clusters: string): Element => {
 };
 
 describe('mermaid config', () => {
+  describe('stripMermaidThemeOverrides', () => {
+    it('removes YAML frontmatter and init directives', () => {
+      const input = `---
+config:
+  themeVariables:
+    xyChart:
+      plotColorPalette: "#ffffcc"
+---
+%%{init: {"theme": "dark"}}%%
+xychart-beta
+  title "Demo"
+  bar [1, 2]`;
+      expect(stripMermaidThemeOverrides(input)).toBe(`xychart-beta
+  title "Demo"
+  bar [1, 2]`);
+    });
+
+    it('leaves plain diagram content unchanged', () => {
+      const input = `pie
+  title Demo
+  "A" : 40
+  "B" : 60`;
+      expect(stripMermaidThemeOverrides(input)).toBe(input);
+    });
+  });
+
   describe('flowchart config invariants', () => {
     it('inlineFlowchartConfig must have htmlLabels: false for blob URL <img> rendering', () => {
       expect(inlineFlowchartConfig.htmlLabels).toBe(false);

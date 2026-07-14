@@ -44,6 +44,10 @@ Usa `node-oracledb` v6 en modo **Thin** (JavaScript puro): no requiere Oracle In
 Declarado en `librechat.yaml`:
 
 ```yaml
+mcpSettings:
+  allowedAddresses:
+    - 'mcp-merza:3100'   # obligatorio: LibreChat bloquea hosts internos por SSRF si no están listados
+
 mcpServers:
   merza:
     type: streamable-http
@@ -51,7 +55,7 @@ mcpServers:
     timeout: 60000
 ```
 
-Y como servicio `mcp-merza` en `docker-compose.override.yml`. Las tools MCP se exponen a través del runtime de Agents de LibreChat: crear (como admin) un Agent con las tools de `merza` habilitadas.
+Y como servicio `mcp-merza` en `docker-compose.override.yml`. Las tools MCP se exponen a través del runtime de Agents de LibreChat: el Agent "V10 Asistente" (creado por `scripts/seed-merza-agent.mjs`, ver `docs/v10-personalizacion.md`) tiene las tools de `merza` habilitadas y es el asistente que abre el chat por defecto.
 
 ## Desarrollo local
 

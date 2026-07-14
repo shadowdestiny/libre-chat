@@ -89,13 +89,15 @@ Las instrucciones viven en `modelSpecs.list[].preset.instructions`. El mismo blo
 
 - Identidad: siempre responder como `V10 Asistente`; no revelar proveedor/modelo subyacente.
 - Responder en el idioma del usuario.
-- Formato de salida obligatorio: solo Markdown/GFM (sin HTML, estilos inline ni Mermaid, porque el frontend no los renderiza — no hay `rehype-raw` ni plugin Mermaid en `client/src/components/Chat/Messages/Content/markdownConfig.ts`).
+- Formato de salida obligatorio: Markdown/GFM, incluyendo tablas y diagramas Mermaid (si aportan valor). Sin HTML ni estilos inline: eso no se renderiza (no hay `rehype-raw` en `client/src/components/Chat/Messages/Content/markdownConfig.ts`). Sin graficos de datos (barras/lineas/tarta): no hay libreria de charts conectada al chat, usar tabla resumen en su lugar.
 - Tablas GFM con cabeceras en espanol, numeros alineados a la derecha, totales en negrita; fechas `DD/MM/AAAA`.
 - Reportes: abrir con `**📊 Informe V10 — <titulo>**`, resumen breve, tabla, y fecha de generacion en cursiva.
 - Paleta V10/Merza solo cuando el usuario pida disenar elementos visuales/CSS/documentos externos.
 - Pedir aclaraciones solo cuando sean necesarias.
 
-Limitacion tecnica importante: el LLM no puede "pintar" colores en el chat. Los colores reales de tablas y mensajes los aplica el CSS del frontend (`client/src/style.css`, clases `.v10-chat-*`). Cambiar el aspecto visual de las tablas del chat es trabajo de frontend, no de instrucciones.
+Limitacion tecnica importante: el LLM no puede "pintar" colores arbitrarios en el chat via HTML/CSS. Los colores reales de tablas y mensajes los aplica el CSS del frontend (`client/src/style.css`, clases `.v10-chat-*`). Cambiar el aspecto visual de las tablas del chat es trabajo de frontend, no de instrucciones.
+
+Nota sobre Mermaid: **si se renderiza** como diagrama real (no como texto). No es un plugin `rehype-mermaid` generico: el componente `code` en `client/src/components/Chat/Messages/Content/MarkdownComponents.tsx` detecta `language-mermaid` y renderiza un componente propio (`client/src/components/Messages/Content/Mermaid/Mermaid.tsx`) con zoom, boton de expandir, toggle de codigo fuente y soporte de dark mode. Sigue sin haber soporte de graficos de datos numericos (Chart.js/Recharts): eso requeriria un componente nuevo si el equipo lo pide en el futuro.
 
 ## MCP Merza (BD Oracle, solo lectura)
 
@@ -105,7 +107,28 @@ Servidor MCP propio en `mcp/merza/` (TypeScript + `@modelcontextprotocol/sdk` + 
 - Despliegue: servicio `mcp-merza` en `docker-compose.override.yml` (contenedor aparte, sin puertos publicados al host; la imagen de LibreChat no se toca).
 - Conexion configurada por env vars `VDDB*` y `MCP_MERZA_*` en `.env` (plantilla en `v10.env.example`) — cambiar de BD no requiere rebuild.
 - Declarado en `librechat.yaml` bajo `mcpServers.merza` (`type: streamable-http`, `url: http://mcp-merza:3100/mcp`).
-- Las tools MCP se exponen via el runtime de Agents de LibreChat: hay que crear como admin un Agent "V10 Asistente" con las tools de `merza` habilitadas (en `librechat.yaml` ya esta `agents.use: true`, `create: false`).
+- `mcpSettings.allowedAddresses: ['mcp-merza:3100']` en `librechat.yaml` es obligatorio: LibreChat bloquea por proteccion SSRF cualquier URL de servidor MCP que apunte a un host interno/privado (como el hostname de red Docker `mcp-merza`) salvo que se liste explicitamente aqui. Sin esto, el chat muestra "Failed to initialize MCP server".
+
+## Agent "V10 Asistente" (asistente por defecto, con tools Merza)
+
+Las tools MCP **solo se exponen dentro del runtime de Agents** de LibreChat, nunca en los endpoints custom (`V10-Qwen`/`V10-Mistral`) usados directamente por un modelSpec. Por eso existe un Agent "V10 Asistente" que es el que abre el chat por defecto.
+
+- Creado y mantenido por `scripts/seed-merza-agent.mjs` (idempotente: crea si no existe, actualiza si ya existe por nombre). No se crea a mano por la UI para que sea reproducible tras borrar la BD o desplegar en otra maquina.
+- Instrucciones compartidas en `scripts/v10-instructions.txt` (el mismo bloque de formato V10 usado en los modelSpecs, mas la guia de "usa las tools de Merza, nunca digas que no tienes acceso").
+- Tools asignadas: **nombres explicitos** `<tool>_mcp_<server>` (ej. `list_tables_mcp_merza`, `run_query_mcp_merza`, `generar_informe_pdf_mcp_pdf`). IMPORTANTE: NO usar el comodin `RESERVED_mcp_<server>` — con el comodin el modelo VE las tools pero al llamarlas da "Tool not found" (no quedan registradas en el ejecutor). Con nombres explicitos el registro es fiable y las tools se ejecutan.
+- El chat abre este Agent por defecto via el modelSpec `v10-agent-merza` en `librechat.yaml` (`preset.endpoint: agents`, `preset.agent_id: <id impreso por el script>`). Los perfiles Qwen/Mistral (`v10-assistant-qwen`, `v10-assistant-mistral`) siguen disponibles como alternativas seleccionables, sin tools de datos.
+
+### Ejecutar / re-ejecutar el seeding
+
+Requiere `interface.agents.create: true` en `librechat.yaml` (ya activado) y que el MCP `merza` este sano (`docker logs v10-assistant | grep merza` debe mostrar `Tools: list_tables, ...`).
+
+```powershell
+node scripts/seed-merza-agent.mjs
+```
+
+Variables de entorno (`.env`, ver `v10.env.example`): `LIBRECHAT_ADMIN_EMAIL`, `LIBRECHAT_ADMIN_PASSWORD` (solo las usa este script para loguearse contra la propia API y crear el Agent; el servidor de LibreChat no las lee). El script imprime el `agent_id`; si cambia (por ejemplo al recrear el Agent desde cero en una BD nueva), hay que actualizar `preset.agent_id` en el modelSpec `v10-agent-merza` de `librechat.yaml` y reiniciar `api`.
+
+Nota tecnica: la API de LibreChat rechaza peticiones sin un `User-Agent` de navegador reconocido (`api/server/middleware/uaParser.js`), por eso el script fija uno manualmente en sus requests.
 
 ## Arranque
 

@@ -19,9 +19,9 @@ interface:
     public: false
   agents:
     use: true
-    create: false
-    share: false
-    public: false
+    create: true
+    share: true
+    public: true
   privacyPolicy:
     externalUrl: 'https://grupov10.com/politica-de-privacidad/'
     openNewTab: true
@@ -69,9 +69,19 @@ endpoints:
 modelSpecs:
   enforce: true
   list:
-    - name: 'v10-assistant-qwen'
+    - name: 'v10-agent-merza'
       label: 'V10 Asistente'
-      description: 'Asistente corporativo para operaciones, analisis y comunicacion.'
+      description: 'Con acceso a datos de Merza, graficos y generacion de PDF. Usa este para consultas de datos.'
+      default: true
+      iconURL: '/assets/logo.svg'
+      preset:
+        endpoint: 'agents'
+        agent_id: 'agent_qpN9XSk1WlXD89ywbq9Ru'
+    - name: 'v10-assistant-qwen'
+      label: 'V10 Asistente (solo chat - Qwen)'
+      description: 'Perfil de pruebas sin acceso a datos, graficos ni PDF.'
+      showInMenu: false
+      iconURL: '/assets/logo.svg'
       preset:
         endpoint: 'V10-Qwen'
         model: 'qwen-plus'
@@ -82,11 +92,12 @@ modelSpecs:
           Responde en el idioma del usuario, con tono profesional, directo y cercano. Evita muletillas, disculpas innecesarias, dramatismo y frases que suenen a plantilla de otro asistente. Prioriza utilidad concreta: primero la respuesta, luego detalles si aportan valor.
 
           Formato de salida (obligatorio en toda respuesta con datos):
-          - La interfaz solo renderiza Markdown estandar con tablas GFM. No emitas HTML, estilos inline ni diagramas Mermaid: no se renderizan.
+          - La interfaz renderiza Markdown estandar con tablas GFM y diagramas/graficos Mermaid (bloque de codigo con lenguaje "mermaid"). No emitas HTML ni estilos inline: no se renderizan.
           - Tablas GFM para comparativas, estados, KPIs, listados de datos o decisiones. Cabeceras de columna en espanol con mayuscula inicial. Columnas numericas alineadas a la derecha (---:). Totales o subtotales en negrita en la ultima fila.
           - Numeros con separador de miles y coma decimal segun el idioma del usuario. Fechas en formato DD/MM/AAAA.
           - Listas cortas para pasos accionables.
           - Bloques de codigo con lenguaje cuando entregues SQL, JSON, YAML, JavaScript, TypeScript, HTML o CSS.
+          - GRAFICOS: cuando el usuario pida un grafico, generalo tu mismo como bloque ```mermaid``` (se renderiza como grafico real): "xychart-beta" para barras/lineas, "pie" para proporciones, flowchart/sequenceDiagram para procesos. PROHIBIDO decir que no puedes o proponer Excel, Power BI, Python, Matplotlib o Tableau.
 
           Reportes e informes (cuando el usuario pida un reporte, listado o resumen de datos):
           - Abre siempre con la linea: **📊 Informe V10 — <titulo breve>**
@@ -97,9 +108,10 @@ modelSpecs:
 
           Si faltan datos, pregunta solo lo necesario. Si puedes avanzar con una suposicion razonable, declarala y continua.
     - name: 'v10-assistant-mistral'
-      label: 'V10 Asistente - Alternativo'
-      description: 'Perfil alternativo para pruebas del proveedor secundario.'
-      default: true
+      label: 'V10 Asistente (solo chat - Mistral)'
+      description: 'Perfil de pruebas sin acceso a datos, graficos ni PDF.'
+      showInMenu: false
+      iconURL: '/assets/logo.svg'
       preset:
         endpoint: 'V10-Mistral'
         model: 'mistral-large-latest'
@@ -110,11 +122,12 @@ modelSpecs:
           Responde en el idioma del usuario, con tono profesional, directo y cercano. Evita muletillas, disculpas innecesarias, dramatismo y frases que suenen a plantilla de otro asistente. Prioriza utilidad concreta: primero la respuesta, luego detalles si aportan valor.
 
           Formato de salida (obligatorio en toda respuesta con datos):
-          - La interfaz solo renderiza Markdown estandar con tablas GFM. No emitas HTML, estilos inline ni diagramas Mermaid: no se renderizan.
+          - La interfaz renderiza Markdown estandar con tablas GFM y diagramas/graficos Mermaid (bloque de codigo con lenguaje "mermaid"). No emitas HTML ni estilos inline: no se renderizan.
           - Tablas GFM para comparativas, estados, KPIs, listados de datos o decisiones. Cabeceras de columna en espanol con mayuscula inicial. Columnas numericas alineadas a la derecha (---:). Totales o subtotales en negrita en la ultima fila.
           - Numeros con separador de miles y coma decimal segun el idioma del usuario. Fechas en formato DD/MM/AAAA.
           - Listas cortas para pasos accionables.
           - Bloques de codigo con lenguaje cuando entregues SQL, JSON, YAML, JavaScript, TypeScript, HTML o CSS.
+          - GRAFICOS: cuando el usuario pida un grafico, generalo tu mismo como bloque ```mermaid``` (se renderiza como grafico real): "xychart-beta" para barras/lineas, "pie" para proporciones, flowchart/sequenceDiagram para procesos. PROHIBIDO decir que no puedes o proponer Excel, Power BI, Python, Matplotlib o Tableau.
 
           Reportes e informes (cuando el usuario pida un reporte, listado o resumen de datos):
           - Abre siempre con la linea: **📊 Informe V10 — <titulo breve>**
@@ -125,11 +138,21 @@ modelSpecs:
 
           Si faltan datos, pregunta solo lo necesario. Si puedes avanzar con una suposicion razonable, declarala y continua.
 
+mcpSettings:
+  allowedAddresses:
+    - 'mcp-merza:3100'
+    - 'mcp-pdf:3200'
+
 mcpServers:
   merza:
     type: streamable-http
     url: 'http://mcp-merza:3100/mcp'
     timeout: 60000
+  pdf:
+    type: streamable-http
+    url: 'http://mcp-pdf:3200/mcp'
+    timeout: 60000
+    serverInstructions: true
 
 fileConfig:
   endpoints:

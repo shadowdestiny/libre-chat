@@ -101,7 +101,7 @@ const Mermaid: React.FC<MermaidProps> = memo(({ children, id, theme }) => {
         >
           <MermaidHeader
             className={cn(
-              'absolute left-0 right-0 top-0 z-20',
+              'v10-chart-header absolute left-0 right-0 top-0 z-20',
               showControls ? 'opacity-100' : 'pointer-events-none opacity-0',
             )}
             codeContent={children}
@@ -112,7 +112,7 @@ const Mermaid: React.FC<MermaidProps> = memo(({ children, id, theme }) => {
             ref={containerRef}
             className={cn(
               'relative overflow-hidden rounded-md p-4 transition-colors duration-200',
-              'bg-surface-primary-alt dark:bg-white/[0.03]',
+              'bg-white dark:bg-gray-900',
               isPanning ? 'cursor-grabbing' : 'cursor-grab',
             )}
             style={{ height: `${calculatedHeight}px` }}
@@ -172,7 +172,12 @@ const Mermaid: React.FC<MermaidProps> = memo(({ children, id, theme }) => {
   if (error) {
     return (
       <div className="w-full overflow-hidden rounded-lg border border-border-light">
-        <MermaidHeader codeContent={children} showCode={showCode} onToggleCode={handleToggleCode} />
+        <MermaidHeader
+          className="v10-chart-header"
+          codeContent={children}
+          showCode={showCode}
+          onToggleCode={handleToggleCode}
+        />
         <div className="border-t border-border-light bg-surface-tertiary p-4">
           <div className="mb-2 flex items-center justify-between">
             <span className="font-semibold text-red-600 dark:text-red-400">
@@ -224,7 +229,7 @@ const Mermaid: React.FC<MermaidProps> = memo(({ children, id, theme }) => {
         onClick={handleContainerClick}
       >
         <MermaidHeader
-          className="border-b border-border-light bg-surface-secondary"
+          className="v10-chart-header border-b border-border-light"
           actionsClassName="transition-opacity duration-200"
           codeContent={children}
           showCode={showCode}
@@ -244,7 +249,7 @@ const Mermaid: React.FC<MermaidProps> = memo(({ children, id, theme }) => {
           ref={containerRef}
           className={cn(
             'relative overflow-hidden p-4 transition-colors duration-200',
-            'bg-surface-primary-alt dark:bg-white/[0.03]',
+            'bg-white dark:bg-gray-900',
             isPanning ? 'cursor-grabbing' : 'cursor-grab',
           )}
           style={{ height: `${calculatedHeight}px` }}

@@ -58,6 +58,16 @@ const inlineFlowchartConfig = {
 
 export { inlineFlowchartConfig, artifactFlowchartConfig };
 
+/**
+ * Removes Mermaid init/frontmatter theme overrides so branded V10 themeVariables
+ * from useMermaid always win (xyChart axes/bars ignore top-level palette otherwise).
+ */
+export function stripMermaidThemeOverrides(content: string): string {
+  let result = content.replace(/%%\{[\s\S]*?\}%%/g, '');
+  result = result.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '');
+  return result.trim();
+}
+
 /** Perceived luminance (0 = black, 1 = white) via BT.601 luma coefficients */
 const hexLuminance = (hex: string): number => {
   let h = hex.replace('#', '');
