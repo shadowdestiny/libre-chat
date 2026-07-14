@@ -89,6 +89,8 @@ const {
   isAgentsEndpoint,
   isEphemeralAgentId,
   removeNullishValues,
+  extractEnvVariable,
+  envVarRegex,
   DEFAULT_MEMORY_MAX_INPUT_TOKENS,
 } = require('librechat-data-provider');
 const { filterFilesByAgentAccess } = require('~/server/services/Files/permissions');
@@ -2159,7 +2161,12 @@ class AgentClient extends BaseClient {
       endpointConfig.titleModel &&
       endpointConfig.titleModel !== Constants.CURRENT_MODEL
     ) {
-      clientOptions.model = endpointConfig.titleModel;
+      const resolvedTitleModel = extractEnvVariable(endpointConfig.titleModel);
+      // Skip when the placeholder is still unresolved (empty/missing env var)
+      // so we keep the agent's working model instead of calling with `${VAR}`.
+      if (resolvedTitleModel && !envVarRegex.test(resolvedTitleModel)) {
+        clientOptions.model = resolvedTitleModel;
+      }
     }
 
     const options = await titleProviderConfig.getOptions({

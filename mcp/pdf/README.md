@@ -46,7 +46,7 @@ mcpServers:
     serverInstructions: true
 ```
 
-Las tools se exponen al Agent "V10 Asistente" vía `RESERVED_mcp_pdf` en `scripts/seed-merza-agent.mjs`.
+Las tools se exponen al Agent "V10 Asistente" con el nombre explícito `generar_informe_pdf_mcp_pdf` en `scripts/seed-merza-agent.mjs`.
 
 ## Desarrollo local
 

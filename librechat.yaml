@@ -43,7 +43,7 @@ endpoints:
           - '${QWEN_MODEL}'
         fetch: false
       titleConvo: true
-      titleModel: '${QWEN_MODEL}'
+      titleModel: current_model
       modelDisplayLabel: 'V10 Asistente'
       iconURL: '/assets/logo.svg'
       dropParams:
@@ -57,7 +57,7 @@ endpoints:
           - '${MISTRAL_MODEL}'
         fetch: true
       titleConvo: true
-      titleModel: '${MISTRAL_MODEL}'
+      titleModel: current_model
       modelDisplayLabel: 'V10 Asistente'
       iconURL: '/assets/logo.svg'
       dropParams:

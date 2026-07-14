@@ -357,6 +357,51 @@ describe('AgentClient - titleConvo', () => {
       expect(generateTitleCall.clientOptions.model).toBe('gpt-4'); // Should use agent's model
     });
 
+    it('should resolve titleModel env placeholders before applying', async () => {
+      const prev = process.env.TITLE_MODEL_TEST;
+      process.env.TITLE_MODEL_TEST = 'resolved-title-model';
+      try {
+        mockReq.config = {
+          endpoints: {
+            [EModelEndpoint.openAI]: {
+              titleModel: '${TITLE_MODEL_TEST}',
+              titlePrompt: 'Custom title prompt',
+              titleMethod: 'structured',
+            },
+          },
+        };
+
+        await client.titleConvo({ text: 'Test', abortController: new AbortController() });
+
+        const generateTitleCall = mockRun.generateTitle.mock.calls[0][0];
+        expect(generateTitleCall.clientOptions.model).toBe('resolved-title-model');
+      } finally {
+        if (prev === undefined) {
+          delete process.env.TITLE_MODEL_TEST;
+        } else {
+          process.env.TITLE_MODEL_TEST = prev;
+        }
+      }
+    });
+
+    it('should keep agent model when titleModel env placeholder is unresolved', async () => {
+      delete process.env.MISSING_TITLE_MODEL_VAR;
+      mockReq.config = {
+        endpoints: {
+          [EModelEndpoint.openAI]: {
+            titleModel: '${MISSING_TITLE_MODEL_VAR}',
+            titlePrompt: 'Custom title prompt',
+            titleMethod: 'structured',
+          },
+        },
+      };
+
+      await client.titleConvo({ text: 'Test', abortController: new AbortController() });
+
+      const generateTitleCall = mockRun.generateTitle.mock.calls[0][0];
+      expect(generateTitleCall.clientOptions.model).toBe('gpt-4');
+    });
+
     it('should pass all required parameters to generateTitle', async () => {
       const text = 'Test conversation text';
       const abortController = new AbortController();

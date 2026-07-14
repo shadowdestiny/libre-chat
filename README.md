@@ -47,19 +47,21 @@ docker compose version
 2. Editar `.env`:
    - Generar secretos locales (`CREDS_KEY`, `CREDS_IV`, `JWT_SECRET`, `JWT_REFRESH_SECRET`, `MEILI_MASTER_KEY`, etc.).
    - Configurar al menos una clave de modelo: `QWEN_API_KEY` o `MISTRAL_API_KEY`.
-3. Copiar el override V10 (obligatorio para build local y montar `librechat.yaml`):
+   - Para datos Merza + PDF (recomendado): rellenar `VDDB*` (Oracle) y, si el despliegue no es local, `MCP_PDF_PUBLIC_URL`.
+   - Para el script de Agent: `LIBRECHAT_ADMIN_EMAIL` y `LIBRECHAT_ADMIN_PASSWORD` (mismo usuario admin que crearás en la app).
+3. Copiar el override V10 (obligatorio: build local, `librechat.yaml` y contenedores MCP):
 
    ```powershell
    copy docker-compose.v10.override.example.yml docker-compose.override.yml
    ```
 
-4. Revisar [`librechat.yaml`](librechat.yaml) (endpoints, model specs, instrucciones del asistente).
+4. Revisar [`librechat.yaml`](librechat.yaml) (endpoints, model specs, instrucciones del asistente, servidores MCP).
 
 ---
 
 ## Arranque con Docker Compose (uso habitual)
 
-Levanta **todos los servicios** en contenedores: API, MongoDB, Meilisearch, pgvector, RAG API y panel de administración.
+Levanta **todos los servicios** en contenedores: API, MongoDB, Meilisearch, pgvector, RAG API, panel de administración y los MCP V10 (`mcp-merza`, `mcp-pdf`).
 
 ```powershell
 docker compose up -d --build
@@ -69,6 +71,34 @@ docker compose up -d --build
 | --- | --- |
 | http://localhost:3080 | Aplicación (login y chat) |
 | http://localhost:3000 | Panel de administración (si `ADMIN_PANEL_PORT=3000`) |
+| http://localhost:3200 | Descargas de PDF generados (solo host; health en `/health`) |
+
+### Tras el primer arranque (obligatorio para Merza + PDF)
+
+Con solo `docker compose up` la app abre, pero el Agent con acceso a datos **no** queda listo hasta estos pasos:
+
+1. Abrir http://localhost:3080 y **registrarse / crear el usuario admin** (el mismo email/password que en `LIBRECHAT_ADMIN_*` del `.env`).
+2. Comprobar que los MCP están sanos:
+
+   ```powershell
+   docker compose ps
+   docker compose logs --tail=50 mcp-merza
+   docker compose logs --tail=50 mcp-pdf
+   ```
+
+3. Crear o actualizar el Agent "V10 Asistente" (tools Merza + PDF e instrucciones de formato):
+
+   ```powershell
+   node scripts/seed-merza-agent.mjs
+   ```
+
+4. El script imprime un `agent_id`. Si es un entorno nuevo y el id **no** coincide con `preset.agent_id` del modelSpec `v10-agent-merza` en [`librechat.yaml`](librechat.yaml), actualizarlo y reiniciar la API:
+
+   ```powershell
+   docker compose up -d api
+   ```
+
+Detalle ampliado: [`docs/v10-personalizacion.md`](docs/v10-personalizacion.md) (secciones MCP Merza, MCP PDF y Agent).
 
 ### Servicios incluidos
 
@@ -77,14 +107,16 @@ docker compose up -d --build
 - **meilisearch** — búsqueda de conversaciones
 - **vectordb** + **rag_api** — embeddings y RAG
 - **admin-panel** — gestión de usuarios y permisos
+- **mcp-merza** — consulta Oracle Merza en solo lectura (red interna Docker; sin puerto al host)
+- **mcp-pdf** — generación de informes PDF con plantilla V10 (puerto **3200**)
 
 ### Datos persistentes
 
 - `data-node/` — MongoDB
 - `meili_data_v1.35.1/` — Meilisearch
 - Volumen Docker `v10_pgdata` — pgvector
+- Volumen Docker `v10_pdf_data` — PDFs generados (TTL configurable)
 - `uploads/`, `images/`, `logs/` — bind mounts locales
-
 ### Cambios en el frontend con Docker
 
 El contenedor **compila el frontend al construir la imagen**; no hay recarga en caliente. Tras modificar `client/`, reconstruir:
@@ -222,6 +254,8 @@ npm run frontend:dev   # puerto 3090
 | **3080** | Backend API + frontend compilado (`client/dist`) | Uso habitual con Docker; refleja el último `docker compose up --build` |
 | **3090** | Frontend en desarrollo (Vite + HMR) | Editar estilos, componentes o assets con recarga al guardar |
 | **3000** | Panel de administración | Gestión de usuarios y permisos |
+| **3200** | MCP PDF (descargas `/files/<uuid>.pdf`) | Informes generados; en remoto ajustar `MCP_PDF_PUBLIC_URL` |
+| **3100** | MCP Merza | Solo red interna Docker (`mcp-merza:3100`); no se publica al host |
 | **27017** | MongoDB (interno al compose) | No expuesto por defecto |
 
 Ver también [3080 vs 3090: ¿por qué no se ven los cambios de estilo?](#3080-vs-3090-por-qué-no-se-ven-los-cambios-de-estilo) arriba.
@@ -237,10 +271,15 @@ Ver también [3080 vs 3090: ¿por qué no se ven los cambios de estilo?](#3080-v
 | `packages/api/` | Código backend nuevo (TypeScript) |
 | `packages/data-provider/` | Tipos, endpoints y data-service compartidos |
 | `packages/data-schemas/` | Modelos de base de datos |
-| `librechat.yaml` | Configuración de endpoints, modelos e interfaz |
+| `librechat.yaml` | Configuración de endpoints, modelos, MCP e interfaz |
+| `scripts/v10-instructions.txt` | Instrucciones de formato/marca del Agent (tablas, gráficos, PDF) |
+| `scripts/seed-merza-agent.mjs` | Crea/actualiza el Agent con tools MCP Merza + PDF |
+| `mcp/merza/` | Servidor MCP de datos Oracle (solo lectura) |
+| `mcp/pdf/` | Servidor MCP de informes PDF plantilla V10 |
+| `skill/` | Skills de despliegue compartidos (si se usan en la instancia) |
 | `docker-compose.yml` | Stack base de servicios |
 | `docker-compose.v10.override.example.yml` | Plantilla de override V10 (copiar a `docker-compose.override.yml`) |
-| `docker-compose.override.yml` | Build local e imagen V10 (generado al copiar la plantilla) |
+| `docker-compose.override.yml` | Build local, imagen V10 y contenedores MCP |
 
 ---
 
